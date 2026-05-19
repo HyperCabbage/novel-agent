@@ -190,11 +190,3 @@ revise ───→ 读取目标章节 → 检查人物一致性 → 修正内�
 | 续写降级 | Agent 失败 → 90s 冷却 → Direct LLM | 双重保障，最大化成功率 |
 | 质量自举 | 高分章节 → QualityMemory | 积累写作范例，持续提升质量 |
 | 反模板化 | System prompt 注入反套路提醒 | 避免 LLM 陷入"环境描写→对话→夕阳结尾"的固化模式 |
-
----
-
-## 设计源起
-
-本项目最初是对标 [Sprite](https://github.com/anthropics/anthropic-quickstarts) 的自研 Agent 框架实现，在此基础上扩展了小说创作领域专用工具链。Agent 引擎保持通用可复用，小说业务作为独立应用层构建其上。
-
-引擎核心（`agent/`）可用于任何需要 LLM + 工具的 Agent 场景，不限于小说创作。
