@@ -1,0 +1,80 @@
+# Sprite 配置示例
+#
+# 推荐通过 `sprite` 首次启动初始化生成配置。当前只支持 grouped 配置结构，
+# 不再兼容旧的平铺字段。用户级配置目录为 ~/.sprite/config。
+# 启动 profile 存放在 ~/.sprite/profile.yaml。
+
+home_dir: "~/.sprite"
+
+llm:
+  api_key: "YOUR_API_KEY_HERE"
+
+  # Anthropic 协议示例：
+  api_base: "https://api.anthropic.com"
+  model: "claude-sonnet-4-5"
+  provider: "anthropic"
+  max_tokens: 16384
+  context_window_tokens: null
+
+  # OpenAI 协议示例：
+  # api_base: "https://api.openai.com/v1"
+  # model: "gpt-4.1"
+  # provider: "openai"
+
+  # 兼容网关需要填写该服务要求的完整协议 base URL。
+  retry:
+    enabled: true
+    max_retries: 3
+    initial_delay: 1.0
+    max_delay: 60.0
+    exponential_base: 2.0
+
+agent:
+  max_steps: 100
+  workspace_dir: "~/.sprite/workspace"
+  system_prompt_path: "~/.sprite/config/system_prompt.md"
+
+paths:
+  memory_file: "~/.sprite/memory/memories.json"
+  log_dir: "~/.sprite/logs"
+  history_file: "~/.sprite/history/chat_history"
+  sessions_dir: "~/.sprite/sessions"  # 会话持久化目录
+
+tools:
+  grouped:
+    filesystem:
+      enabled: true
+      allow_outside_workspace: false
+    shell:
+      enabled: true
+    memory:
+      enabled: true
+    skills:
+      enabled: true
+
+# 策略引擎配置
+policy:
+  enabled: true
+  defaults:
+    filesystem: allow
+    shell: ask_user
+    mcp: ask_user
+    memory: allow
+    skills: allow
+    git: ask_user
+    web: ask_user
+  dangerous_command_detection: true
+  dangerous_commands: []
+  mcp_servers: {}
+  approval_timeout_seconds: 60
+  heuristics_fallback: ask_user
+  allow_outside_workspace: false
+
+# 工具结果处理配置
+tool_results:
+  max_tokens: 4096
+  truncate_with_summary: true
+  summary_max_tokens: 512
+  large_result_threshold: 10240
+  store_large_results: true
+  large_result_dir: ".tool-results"

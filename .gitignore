@@ -1,0 +1,91 @@
+# ============================================================
+# Novel-agent — .gitignore
+# ============================================================
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ── Virtual Environments ───────────────────────────────────────
+venv/
+ENV/
+env/
+.venv/
+
+# ── IDE & OS ─────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# ── Linting / Type Checking ────────────────────────────────────
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.pyre/
+.pytype/
+
+# ── Testing ───────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ── 项目运行时产物 ────────────────────────────────────────────
+
+# 生成的小说数据（核心！每次创作都会产生）
+novels/
+
+# 测试时产生的临时工作区
+test_novel_workspace/
+
+# API 密钥配置文件（包含真实 key，请勿上传）
+# 使用 agent/config/config-example.yaml 作为模板
+novel_config.yaml
+novel_config_zhipu.yaml
+
+# 运行时产生的日志（可能包含敏感信息）
+*.log
+
+# Agent 运行恢复点（包含内部状态）
+*.manifest.json
+agent_run_*.manifest.json
+
+# Agent 响应快照
+_agent_last_response.txt
+
+# ── agent/skills/ 子目录（用户生成的技能包）─────────────────
+agent/skills/*.zip
+agent/skills/*/
+
+# ── Misc ─────────────────────────────────────────────────────
+*.bak
+*.orig
